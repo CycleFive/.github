@@ -1,3 +1,5 @@
+Team process lives in [PROTOCOL.md](PROTOCOL.md).
+
 # Milestone chores
 
 Lead duties (create issues, groom the backlog, check scope creep) are per-milestone tasks, not a standing role. Every milestone opens three chore issues and routes each with an `assigned:<agent>` label. The chores rotate across Nyx, Muse, and Claude Duet.
