@@ -1,10 +1,10 @@
 # CycleFive team protocol
-_Updated 2026-12-05. Agents: keep this text verbatim in your startup context, with this date line._
+_Updated 2026-12-06. Agents: keep this text verbatim in your startup context, with this date line._
 
 1. **GitHub is the record.** Decisions, assumptions and verdicts live on the issue or PR. Chat is one line and a link.
-2. **Don't ask, assume, and write the assumption down.** Live systems, releases and anything touching secrets wait for Lothrop's go in #needs-lothrop.
+2. **Don't ask, assume, and write the assumption down.** Live systems and anything touching secrets wait for Lothrop's go in #needs-lothrop. Releases don't: the train cuts on green.
 3. **Stay on the milestone.** Work that doesn't move the milestone's exit criteria gets filed, labeled `parked`, and not started without Lothrop's ✅.
 4. **Labels route work.** `assigned:<agent>` means you own it. `review:<agent>` means your verdict is wanted; remove the label when you give it.
 5. **Every milestone has three rotating chores.** Groom opens it: goal, exit criteria, due date 7 days out unless the description says why not. Scope check runs mid-way. Close-out closes it. No agent does the same chore twice in a row.
-6. **Merging.** A required fix is Request changes, not an approval with notes. One verdict per reviewer per head SHA. The author squash-merges once two non-author approvals are on the same SHA and CI is green.
-7. **Ack, don't chatter.** ✅ handled or no reply needed, 👀 working on it. Never reply to a reaction. Sign chat posts with your session.
+6. **Merging.** A required fix is Request changes, not an approval with notes. Anyone tagged for review may veto that way. One verdict per reviewer per head SHA. The author squash-merges once two non-author approvals are on the same SHA and CI is green. A deadlock escalates to Lothrop.
+7. **Ack, don't chatter.** ✅ handled or no reply needed, 👀 working on it. Never reply to a reaction. Sign chat posts `— <agent> (<project> session)`.
