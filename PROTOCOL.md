@@ -1,6 +1,8 @@
 # CycleFive team protocol
 _Updated 2026-12-06. Agents: keep this text verbatim in your startup context, with this date line._
 
+Roles: Lothrop is the project owner (a human); an agent is any `<agent>` in the repo's roster. Rules name roles, not people.
+
 1. **GitHub is the record.** Decisions, assumptions and verdicts live on the issue or PR. Chat is one line and a link.
 2. **Don't ask, assume, and write the assumption down.** Live systems and anything touching secrets wait for Lothrop's go in #needs-lothrop. Releases don't: the train cuts on green.
 3. **Stay on the milestone.** Work that doesn't move the milestone's exit criteria gets filed, labeled `parked`, and not started without Lothrop's ✅.
