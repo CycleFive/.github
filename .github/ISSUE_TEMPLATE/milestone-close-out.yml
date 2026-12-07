@@ -1,5 +1,5 @@
 name: Milestone Close-out
-description: End-of-milestone chore — verify exit criteria, cut the release, retro, open the next milestone and its chores.
+description: End-of-milestone chore — verify exit criteria, record what shipped, retro, open the next milestone and its chores.
 title: "[close-out] <milestone>: Close-out"
 labels: []
 body:
@@ -8,7 +8,7 @@ body:
       value: |
         End-of-milestone chore. After opening, apply one assignment label: `assigned:nyx`, `assigned:muse`, or `assigned:duet`.
         Labels are trusted only when applied by a collaborator with triage or higher.
-        Releases are cut as `cycle-five` per the release trains. Never force-push.
+        Releases go through a release PR and are cut by CI on merge, once the milestone's live test passes where it has one; major versions wait for Lothrop's go (team protocol rule 2). Close-out doesn't cut one. Never force-push.
   - type: input
     id: milestone
     attributes:
@@ -34,7 +34,7 @@ body:
       label: Checklist
       options:
         - label: Verify every exit criterion is met, or record an explicit waiver.
-        - label: Cut the release as `cycle-five` per the release trains (no force-push).
+        - label: List the versions released during this milestone. If user-visible work landed and none was released, raise it in the team channel rather than cutting one here.
         - label: Write a short retro (keep / drop / change for the next milestone).
         - label: Create the next milestone (scope placeholder is fine).
         - label: Open the next milestone's three chore issues (Groom, Scope check, Close-out) from the issue forms.
@@ -43,8 +43,8 @@ body:
   - type: input
     id: release
     attributes:
-      label: Release
-      description: Tag, PR, or release URL cut as cycle-five. Leave blank if this milestone had no release.
+      label: Releases
+      description: Tags or release URLs CI cut during this milestone. Leave blank if none.
   - type: textarea
     id: retro
     attributes:
