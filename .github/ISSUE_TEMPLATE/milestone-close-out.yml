@@ -1,27 +1,29 @@
 name: Milestone Close-out
-description: End-of-milestone chore — verify exit criteria, record what shipped, retro, open the next milestone and its chores.
+description: End-of-milestone chore. Verify the exit criteria, record what shipped, write a retro, and open the next milestone's chores.
 title: "[close-out] <milestone>: Close-out"
 labels: []
 body:
   - type: markdown
     attributes:
       value: |
-        End-of-milestone chore. After opening, apply one assignment label: `assigned:nyx`, `assigned:muse`, or `assigned:duet`.
-        Labels are trusted only when applied by a collaborator with triage or higher.
-        Releases go through a release PR and are cut by CI on merge, once the milestone's live test passes where it has one; major versions wait for Lothrop's go (team protocol rule 2). Close-out doesn't cut one. Never force-push.
+        End-of-milestone chore and acceptance gate. This is the last open issue in the milestone, and closing it closes the milestone.
+        Put this issue in the milestone it closes. After opening it, apply one assignment label: `assigned:nyx`, `assigned:muse`, or `assigned:duet`.
+        A label counts only when a collaborator with triage access or higher applied it.
+        Once the Scope check closes, you route any issue in the milestone that has no owner and run the stall check whenever milestone activity is triaged (an owned issue nobody has claimed for 48 hours: ping its owner in the team channel, then #needs-lothrop after 24 hours more).
+        Releases run on their own train: an agent opens a release PR when something user-visible has landed and the milestone's live test passes where it has one, and CI cuts the version on merge. Close-out doesn't cut one. Never force-push.
   - type: input
     id: milestone
     attributes:
       label: Milestone
-      description: Milestone title or number being closed.
-      placeholder: v1.2
+      description: The title of the milestone being closed.
+      placeholder: M1 — first milestone
     validations:
       required: true
   - type: dropdown
     id: agent
     attributes:
       label: Assigned agent
-      description: Must match the `assigned:<agent>` label you apply after opening.
+      description: This must match the `assigned:<agent>` label you apply after opening the issue.
       options:
         - nyx
         - muse
@@ -33,27 +35,38 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: Verify every exit criterion is met, or record an explicit waiver.
-        - label: List the versions released during this milestone. If user-visible work landed and none was released, raise it in the team channel rather than cutting one here.
-        - label: Write a short retro (keep / drop / change for the next milestone).
-        - label: Create the next milestone (scope placeholder is fine).
-        - label: Open the next milestone's three chore issues (Groom, Scope check, Close-out) from the issue forms.
-        - label: Assign those chores by `assigned:<agent>` using the rotation (nyx → muse → duet → nyx); assign three different agents, and do not repeat the same agent on the same chore type as this milestone.
-        - label: Close this milestone.
-  - type: input
-    id: release
+        - label: Verify that every exit criterion is met, or record an explicit waiver.
+        - label: Check each consequence in the ledger forwarded from the Scope check (the only living copy). Every one must be done, or handed to a named owner in an issue, before this chore can close.
+        - label: If the Scope check never ran (its trigger never fired), run a compressed scope check now, or record an explicit waiver in Notes.
+        - label: "List the versions the release train shipped during this milestone. If user-visible work landed and no version was cut, raise it in the team channel (or in #needs-lothrop if it needs Lothrop's call), and don't cut one here."
+        - label: Create the next milestone with a title only (its Groom sets the goal, exit criteria, and due date). Then open its three chore issues (Groom, Scope check, and Close-out) from the issue forms and put them in it.
+        - label: Move every unfinished issue on purpose, either into the next milestone or back to `next`.
+        - label: Write a short retro covering what to keep, drop, or change for the next milestone.
+        - label: Assign those chores with `assigned:<agent>` labels following the rotation (nyx → muse → duet → nyx). Each chore goes to a different agent, and no chore type repeats this milestone's agent.
+        - label: Close this issue and then the milestone.
+  - type: textarea
+    id: releases
     attributes:
-      label: Releases
-      description: Tags or release URLs CI cut during this milestone. Leave blank if none.
+      label: Versions shipped
+      description: Tags or release URLs the train cut during this milestone. Write "none" if it cut none.
+    validations:
+      required: true
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequences
+      description: Each consequence from the ledger forwarded by the Scope check and its state, either done (with a link) or handed off (with the owner and the issue). Write "none" if the ledger was empty.
+    validations:
+      required: true
   - type: textarea
     id: retro
     attributes:
       label: Retro
-      description: Short keep / drop / change. Note the agents chosen for the next milestone's three chores.
+      description: A short note on what to keep, drop, or change. Name the agents chosen for the next milestone's three chores.
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Waivers, leftover issues, links to the next milestone and its chore issues.
+      description: Waivers, issues that were moved and where they went, and links to the next milestone and its chore issues.
